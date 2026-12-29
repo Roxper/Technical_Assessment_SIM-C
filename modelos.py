@@ -35,8 +35,8 @@ class Alerta:
 class EvaluadorRango:
     def evaluar(self, sensor, lectura):        
         if lectura.medicion < sensor.val_minimo:
-            return Alerta(sensor, lectura, "under of range.")
+            return Alerta(sensor, lectura, "under of range")
         if lectura.medicion > sensor.val_maximo:
-            return Alerta(sensor, lectura, "over of range.")
+            return Alerta(sensor, lectura, "over of range")
         else:
             return None

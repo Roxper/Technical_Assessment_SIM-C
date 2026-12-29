@@ -21,7 +21,7 @@ PAGINA_ENTRADA = """<!doctype html>
 <h1>Technical Assessment - IoT</h1>
 <h2>Connected industrial device</h2>
 <table cellpadding="8" style="text-align:left">
-<thead><tr><th>SENSOR</th><th>READ</th><th>DAY</th><th>HOUR</th><th>STATE</th></tr></thead>
+<thead><tr><th>SENSOR</th><th>READ</th><th>DATE</th><th>HOUR</th><th>STATE</th></tr></thead>
 <tbody id="filas"></tbody>
 </table>
 <p><button onclick="location.href='/historial'">Event history</button></p>
@@ -96,9 +96,9 @@ actualizar();
 
 PAGINA_HISTORIAL = """<!doctype html>
 <meta charset="utf-8">
-<title>Historial de eventos</title>
-<h1>Historial de eventos</h1>
-<p><button onclick="location.href='/'">Regresar</button></p>
+<title>Event History</title>
+<h1>Event History</h1>
+<p><button onclick="location.href='/'">Return</button></p>
 <table border="1" cellpadding="8" style="border-collapse:collapse;text-align:left">
 <tr><th>DATE</th><th>HOUR</th><th>SENSOR</th><th>READ</th><th>STATE</th></tr>
 {% for e in eventos %}

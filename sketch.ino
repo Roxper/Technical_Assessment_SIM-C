@@ -1,3 +1,16 @@
+/*Proyecto utilizando C++, para la generacion de datos de dos sensores y su envio mediante HTTP a una pagina web.
+
+Para visualizar los datos:
+
+1. Entrar en https://roxper.pythonanywhere.com
+2. Dar click en el icono de "Run" (boton verde, redondo.)
+
+Tanto el sensor DS18B20 como el de vibracion pueden cambiar
+sus falores al mover el potencionetro o en caso de
+dar click al sensor.
+
+*/
+
 #include <Wire.h>
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
@@ -48,11 +61,11 @@ void enviar(const Mediciones& m) {
   int n = snprintf(json, sizeof(json), "[");
   if (m.sensor_valido) {
     n += snprintf(json + n, sizeof(json) - n,
-      "{\"fecha\":\"%s\",\"hora\":\"%s\",\"sensor\":\"temperatura\",\"medicion\":%.2f},",
+      "{\"fecha\":\"%s\",\"hora\":\"%s\",\"sensor\":\"temperature\",\"medicion\":%.2f},",
       fecha, hora, m.tempC);
   }
   snprintf(json + n, sizeof(json) - n,
-    "{\"fecha\":\"%s\",\"hora\":\"%s\",\"sensor\":\"vibracion\",\"medicion\":%.2f}]",
+    "{\"fecha\":\"%s\",\"hora\":\"%s\",\"sensor\":\"vibration\",\"medicion\":%.2f}]",
     fecha, hora, m.vibracion);
 
   http.begin(cliente, URL);
@@ -100,7 +113,6 @@ void mostrar_mediciones(const Mediciones& m){
       Serial.println("Error: Sensonr DS18B20 desconectado o sin lectura");
     } 
     display.printf("Vib: %.2f mm/s RMS\n", m.vibracion);
-    display.println("Datos enviados.");
     display.display();
     Serial.printf("Vibracion: %.2f mm/s RMS\n", m.vibracion);
 }
@@ -135,5 +147,4 @@ void loop() {
     enviar(m);
   }
   
-  delay(1000); // this speeds up the simulation
-}
+  delay(1000);

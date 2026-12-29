@@ -126,7 +126,7 @@ def recibir():
 @app.get("/estado")
 def estado():
     ultimas = {e["sensor"]: e for e in monitor.historico.eventos}
-    filas = [ultimas[n] for n in ("temperatura", "vibracion") if n in ultimas]
+    filas = [ultimas[n] for n in ("temperature", "vibration") if n in ultimas]
     alertados = [e["sensor"] for e in filas if e["alerta"]]
     if len(alertados) >= 2:
         mensaje, color = "System unstable, Please check immediately.", "red"

@@ -17,6 +17,7 @@ class Lector(ABC):
 
     @abstractmethod
     def _filas(self, archivo):
+        ...
 
     def leer(self):
         if not self.ruta.exists():

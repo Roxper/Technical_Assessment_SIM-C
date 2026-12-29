@@ -30,7 +30,7 @@ class Alerta:
     def __str__(self):
         s = self.sensor
         return(f"{s.nombre.capitalize()} {self.estado}: {self.lectura.medicion}"
-               f"(rango {s.val_minimo}-{s.val_maximo})")
+               f"( range {s.val_minimo}-{s.val_maximo})")
     
 class EvaluadorRango:
     def evaluar(self, sensor, lectura):        
